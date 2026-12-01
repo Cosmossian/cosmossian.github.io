@@ -8,7 +8,7 @@
   var LINKS = [
     { href: "/recipe-box/", label: "The Kitchen" },
     { href: "/personal-finance/", label: "The Vault" },
-    { href: "/worksheets/", label: "The Study" },
+    { href: "/worksheets/today.html", match: "/worksheets/", label: "The Study" },
     { href: "/library/", label: "The Library" }
   ];
 
@@ -43,7 +43,7 @@
       "<span>That One Drawer</span></a>" +
       '<div class="tod-links">' +
       LINKS.map(function (l) {
-        var here = path.indexOf(l.href) === 0;
+        var here = path.indexOf(l.match || l.href) === 0;
         return '<a href="' + l.href + '"' + (here ? ' aria-current="page"' : "") + ">" + l.label + "</a>";
       }).join("") +
       "</div>";
