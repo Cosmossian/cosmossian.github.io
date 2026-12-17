@@ -151,6 +151,17 @@ button.tab{font:700 15px Fredoka,sans-serif}
 .newtw{margin:10px 0;padding:10px;border:3px solid #2b2118;border-radius:14px;background:linear-gradient(135deg,#fff3a0,#ffd0f0,#c8f0ff);box-shadow:0 0 24px #ffd23a;animation:glowp 1.6s infinite;--gl:#ff6affaa}.newtw>b{font:700 20px Fredoka,sans-serif;color:#c0282e}.newtw>div{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}.newtw span{display:flex;flex-direction:column;align-items:center;width:170px;background:#fff;border:2px solid #2b2118;border-radius:12px;padding:6px}.newtw canvas{width:52px;height:52px;animation:hop .8s ease-in-out infinite}.newtw small{font-size:12px;color:#7a6a58}
 .tb.stg{background:linear-gradient(135deg,#fff,#f0e4ff) !important;border-color:#8a40ff !important}
 .mvg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:10px 0;max-height:46vh;overflow:auto;padding:4px}.mv{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 6px;background:#fff !important}.mv canvas{width:44px;height:44px}.mv b{font:700 14px Fredoka,sans-serif}.mv small{font-size:11px}.mv.on{background:linear-gradient(#fff3a0,#ffd88a) !important;border-color:#e0a020;box-shadow:0 3px 0 #2b2118,0 0 16px #ffd23a;transform:translateY(-3px)}.mv em{position:absolute;top:-8px;right:-6px;font-style:normal;font-size:24px;animation:bob 1s infinite}
+.tpicks .tc{border-color:var(--tc) !important;--gl:var(--tc);background:linear-gradient(#fff,#fff) !important;opacity:0}
+.tpicks .tc.flip{animation:cflip .45s cubic-bezier(.3,1.5,.5,1) forwards}
+.tpicks .tc .back{display:none}
+.tpicks .tc i{background:var(--tc) !important;color:#fff !important}
+.tpicks .t-rare{background:linear-gradient(#fff,#e4f2ff) !important}.tpicks .t-epic{background:linear-gradient(#fff,#efe2ff) !important;box-shadow:0 4px 0 #2b2118,0 0 18px #a060ff}
+.tpicks .t-legendary{background:linear-gradient(135deg,#fff8d0,#ffe0f0,#d8f4ff,#fff3a0) !important;background-size:300% 300% !important;animation:cflip .45s cubic-bezier(.3,1.5,.5,1) forwards,legbg 3s linear infinite;box-shadow:0 4px 0 #2b2118,0 0 30px #ffb000}
+.tpicks .t-cursed{background:linear-gradient(#fff,#ffe0dc) !important;box-shadow:0 4px 0 #2b2118,0 0 18px #e0483e}
+@keyframes cflip{0%{opacity:0;transform:scale(.2,.8) rotate(-8deg)}60%{opacity:1;transform:scale(1.08,1.04) rotate(2deg)}100%{opacity:1;transform:none}}
+@keyframes legbg{0%{background-position:0 0}100%{background-position:300% 300%}}
+.heatdeal{margin:12px auto;max-width:560px;display:grid;gap:6px;justify-items:center;padding:12px;border:3px solid #2b2118;border-radius:14px;background:linear-gradient(135deg,#fff0d8,#ffd0b0)}.heatdeal>b{font:700 20px Fredoka,sans-serif;color:#c0282e}.heatdeal span{font-size:14px}.heatdeal .go{background:linear-gradient(#ff7a3a,#d0201a) !important;color:#fff}.heatdeal.lit{background:linear-gradient(135deg,#ff9a3a,#e0202a);color:#fff;animation:glowp 1s infinite;--gl:#ff4a2aaa}.heatdeal.lit b{color:#fff3a0}
+.hudbar .heatp{--hc:#ff5a2a}
 .pk.r-cash{--gl:#2a9a4a88;border-color:#2a9a4a;background:linear-gradient(#fff,#e2f8e6)}.pk.r-cash i{background:#2a9a4a}
 .pk.sold,.pk.sold::after{animation:none}
 .stock .pk .pr{display:block;width:max-content;margin-top:8px;padding:2px 10px;border-radius:99px;background:#ffd23a;border:2px solid #2b2118;color:#2b2118 !important;box-shadow:0 2px 0 #2b2118}
@@ -416,6 +427,23 @@ RELICS.push(
  {id:'pinata',e:'🪅',n:'Piñata',d:'Every 50 squashes, a piñata bursts: coins plus a free gear item.',pack:'mail'},
  {id:'freezer',e:'🚪',n:'Freezer Door',d:'Every bug arrives chilled and slowed for its first few seconds.',pack:'mail'},
  {id:'boombox',e:'📻',n:'Boombox',d:'Towers get +10% damage for each other tower right next to them (up to +40%).',pack:'mail'});
+RELICS.push(
+ {id:'cake',e:'🎂',n:'Leftover Cake',d:'+12 crumbs right now, and your basket can hold more.'},
+ {id:'telescope',e:'🔭',n:'Toy Telescope',d:'All towers get +15% range.'},
+ {id:'lottery',e:'🎟️',n:'Scratch Ticket',d:'After every wave, a 12% chance to win 250 coins (more later on).'},
+ {id:'anvil',e:'🪨',n:'Paperweight of Doom',d:'All towers deal 35% more damage.'},
+ {id:'rocketfuel',e:'🧃',n:'Rocket Juice Box',d:'All towers attack 25% faster.'},
+ {id:'magnet',e:'🧲',n:'Fridge Magnet Army',d:'Bugs drop gear 60% more often.'},
+ {id:'goldtooth',e:'🦷',n:'Gold Tooth',d:'+3 coins for every bug squashed.'},
+ {id:'gspatula',e:'🥄',n:'Golden Spoon',d:'Every tower gets +1 level right now, and new towers start at level 2.'},
+ {id:'partymode',e:'🪩',n:'Party Mode',d:'FEVER MODE kicks in at a 12 combo instead of 25.'},
+ {id:'hotsauce',e:'🌶️',n:'Ghost Pepper Sauce',d:'Towers deal 60% more damage, but bugs move 20% faster.',cursed:1});
+{const T={cookie:'common',sock:'common',jar:'common',bubble:'common',trampoline:'common',cake:'common',candle:'common',
+ lint:'epic',globe:'epic',hamster:'epic',eight:'epic',glitter:'epic',laser:'epic',boombox:'epic',pinata:'epic',freezer:'epic',anvil:'epic',rocketfuel:'epic',magnet:'epic',
+ spatula:'legendary',compost:'legendary',lava:'legendary',clown:'legendary',goldtooth:'legendary',gspatula:'legendary',partymode:'legendary'};
+ for(const r of RELICS)r.tier=r.cursed?'cursed':T[r.id]||'rare'}
+const TIERS=['common','rare','epic','legendary'],TCOL={common:'#7aa0b8',rare:'#2f9df1',epic:'#a060ff',legendary:'#ffb000',cursed:'#e0483e'};
+function rollTier(){const h=G.heat||0,w=[Math.max(4,50-14*h),32,14+6*h,4+5*h];let x=Math.random()*w.reduce((a,b)=>a+b);for(let i=0;i<4;i++){if((x-=w[i])<0)return TIERS[i]}return 'common'}
 Object.assign(ATT,{
  slinky:{e:'🌀',n:'Slinky',d:'Hits spring onto 2 more bugs for 35% damage.',r:'rare',pack:'toys'},
  kazoo:{e:'🎺',n:'Kazoo',d:'Every 8th hit goes BZZRT and shoves nearby bugs back.',r:'rare',pack:'toys'},
@@ -550,7 +578,7 @@ function startWave(){
  updBtns();
 }
 function spawn(k,d=0,el,p){if(p===undefined)p=ri(0,paths.length-1);
- const b=BUG[k],m=hpMul(G.wave)*stageMul()*(wx()==='storm'?1.25:1)*(spice('tough')?1.35:1)*(G.evHp||1);G.bugs.push({k,d,hp:b.hp*m*(el?3:1),maxHp:b.hp*m*(el?3:1),spd:b.spd,r:b.r,soak:0,burn:0,burnT:0,stun:0,heat:0,t:Math.random()*5,resist:G.resist.slice(),x:0,y:0,a:0,el,spawnT:0,p,emg:d?0:.45});if(spice('zoom'))G.bugs[G.bugs.length-1].spd*=1.18;if(!d)holePop(p,el||BUG[k].boss);if(has('freezer')&&!BUG[k].slimy)G.bugs[G.bugs.length-1].soak=2.5;
+ const b=BUG[k],m=hpMul(G.wave)*stageMul()*(wx()==='storm'?1.25:1)*(spice('tough')?1.35:1)*(G.evHp||1)*(1+.2*(G.heat||0));G.bugs.push({k,d,hp:b.hp*m*(el?3:1),maxHp:b.hp*m*(el?3:1),spd:b.spd,r:b.r,soak:0,burn:0,burnT:0,stun:0,heat:0,t:Math.random()*5,resist:G.resist.slice(),x:0,y:0,a:0,el,spawnT:0,p,emg:d?0:.45});if(spice('zoom'))G.bugs[G.bugs.length-1].spd*=1.18;if(has('hotsauce'))G.bugs[G.bugs.length-1].spd*=1.2;if(!d)holePop(p,el||BUG[k].boss);if(has('freezer')&&!BUG[k].slimy)G.bugs[G.bugs.length-1].soak=2.5;
 }
 function spawnRare(rk){const R2=RARE[rk];spawn(R2.base,0,false);const b=G.bugs[G.bugs.length-1];b.rare=rk;b.hp=b.maxHp=b.maxHp*R2.hp;b.spd=R2.spd;
  G.banner={text:'RARE BUG! '+R2.e,sub:R2.n+' drops '+R2.d.toLowerCase()+'. Squash it before it escapes!',t:2.2,max:2.2};toast(R2.e+' A '+R2.n+' appeared!',R2.col==='#ffd23a'?'#b07a1a':'#a060ff')}
@@ -571,7 +599,8 @@ function movingDay(){const T=G.towers.slice();let pick=[];const MAX=3;
 function stageScreen(S,packed,refund,bonus){
  overlay(`<div class="card" style="text-align:center"><div style="font-size:64px">${S.e}</div><h2>Stage ${G.stage+1}: ${esc(S.n)}</h2><p>${esc(S.d)}</p><p style="font:700 20px Fredoka,sans-serif;color:#c0282e">${G.moved?'🚚 Fresh map! A whole new zone to defend.':G.newSide?'🕳️ A new bug hole opened on the '+G.newSide+' side of the map!':'The bugs dig deeper: no new hole, but they hit harder.'}</p>${(G.stageNew||[]).length?'<div class="newtw"><b>🆕 NEW STAGE TOWERS UNLOCKED!</b><div>'+G.stageNew.map(k=>'<span data-k="'+k+'"><i></i><b>'+esc(TW[k].n)+'</b><small>'+esc(TW[k].d)+'</small></span>').join('')+'</div></div>':''}<p>${G.moved?'Your packed towers are in the 📦 box. Place them for free from the Towers panel.':'Your towers stay right where they are. Use ✋ Move if you want to shift them.'}${G.bumped?' <b>The new tunnel dug up '+G.bumped+' tower'+(G.bumped>1?'s':'')+'</b>, so '+(G.bumped>1?'they are':'it is')+' packed in a 📦 box. Place it again for free from the Towers panel.':''}</p><p><b>${paths.length} bug entrance${paths.length>1?'s':''}</b> · bugs are ${Math.round((stageMul()-1)*100)}% tougher · +${bonus} moving bonus</p>
  <p class="sub">${packed?'📦 Your '+packed+' tower'+(packed>1?'s were':' was')+' packed into a box, with all their levels, rarity and gear. Place them anywhere on the new map for free from the Towers panel.':''}${G.autoWas?' Auto-start is paused so you can set up. Turn it back on when you\'re ready.':''}</p>
- <div class="row" style="justify-content:center"><button class="go" id="tr" style="background:linear-gradient(#c08aff,#7a3ae0)">🔄 Trade-in Counter${G.trades?' ('+G.trades+' done)':''}</button><button class="go" id="ns">Let's go!</button></div></div>`);
+ <div class="heatdeal" id="hd"><b>🔥 Turn up the heat?</b><span>Bugs get <b>+20% health</b> for the rest of the run, but every treasure pick rolls <b>much rarer</b> cards (Heat 2+ also adds a 4th card).</span><button class="go" id="hdb">🔥 Heat ${(G.heat||0)} → ${(G.heat||0)+1}</button></div><div class="row" style="justify-content:center"><button class="go" id="tr" style="background:linear-gradient(#c08aff,#7a3ae0)">🔄 Trade-in Counter${G.trades?' ('+G.trades+' done)':''}</button><button class="go" id="ns">Let's go!</button></div></div>`);
+ {const hb=ov.querySelector('#hdb');if(hb)hb.onclick=()=>{G.heat=(G.heat||0)+1;G.flash=.4;G.shake=.4;popFx(hb,['🔥','🌶️','💥'],24);const hd=ov.querySelector('#hd');hd.classList.add('lit');hd.innerHTML='<b>🔥 HEAT '+G.heat+'!</b><span>Bugs are tougher, and treasure is rarer. Good luck!</span>'}}
  ov.querySelectorAll('.newtw span').forEach(sp=>sp.querySelector('i').append(icon(sp.dataset.k)));if((G.stageNew||[]).length){confetti();G.flash=.3}
  ov.querySelector('#tr').onclick=()=>tradeIn(S,packed,refund,bonus);
  ov.querySelector('#ns').onclick=()=>{G.moved=0;closeOv();G.placeBox=G.box[0]||null;G.placeBox=G.box[0]||null;renderShop();G.autoWas=0;G.banner={text:S.e+' '+S.n.toUpperCase(),sub:'Stage '+(G.stage+1)+(G.wave%3===0?'':' · press Start when ready'),t:2,max:2};confetti();updBtns();if(G.wave%3===0)setTimeout(draftCards,300)};
@@ -602,7 +631,7 @@ function endWave(){
  for(const d of G.drops.slice())collect(d);G.drops=[];
  for(const t of G.towers)for(const g of t.gear)if(g.k==='sandwich')g.n++;
  if(has('leaky')){const sp=Math.floor(G.coins*.15);if(sp>0){G.coins-=sp;toast('🥤 The sippy cup leaked '+sp+' coins','#e0483e')}}
- if(has('cookie'))G.crumbs+=3;
+ if(has('cookie'))G.crumbs+=3;if(has('lottery')&&Math.random()<.12){const lw=250+G.wave*10;G.coins+=lw;G.banner={text:'🎟️ JACKPOT!',sub:'Scratch ticket won '+lw+' coins!',t:2,max:2};confetti()}
  const base=Math.round((20+G.wave*3)*(spice('broke')?.5:1)),rate=has('compound')?.2:.1,interest=Math.min(spice('broke')?25:1e18,Math.floor(G.coins*rate));G.evHp=1;
  let piggy=0;for(const t of G.towers)if(t.mods.some(m=>m.k==='piggy')){const m=t.mods.find(m=>m.k==='piggy');piggy+=Math.round(8*m.p*Math.pow(1.6,t.lvl-1)*(1+.5*(t.rank||0))*(has('hamster')?3:1))}
  G.coins+=base+interest+piggy;confetti();
@@ -621,10 +650,10 @@ function endWave(){
 function newTower(k,x,y){const t={id:Math.random(),x:x+.5,y:y+.5,gx:x,gy:y,lvl:has('overtime')?2:1,mods:[{k,p:1,cd:rnd(0,.3),tgt:null,ramp:0}],syn:[],flags:{},spent:0,kills:0,dealt:0,ang:0,anim:0,born:G.time,gear:[],rank:0,innate:[]};return t}
 function main(t){return t.mods.reduce((a,b)=>b.p>a.p?b:a).k}
 function tName(t){if(t.mods.length===1)return TW[t.mods[0].k].n;return t.mods.map(m=>TW[m.k].n.split(' ').pop()).join('-')}
-function tRange(t,m){let r=TW[m.k].range*(1+.08*(t.lvl-1))*(1+.12*(t.rank||0));if(has('cord'))r*=1.15;if(t.flags.rangeMul)r*=1+t.flags.rangeMul;if(t.flags.range)r+=t.flags.range;if(wx()==='fog')r*=.75;r*=Math.pow(1.25,gN(t,'googly'))*Math.pow(1.4,gN(t,'disco'));return r}
+function tRange(t,m){let r=TW[m.k].range*(1+.08*(t.lvl-1))*(1+.12*(t.rank||0));if(has('cord'))r*=1.15;if(has('telescope'))r*=1.15;if(t.flags.rangeMul)r*=1+t.flags.rangeMul;if(t.flags.range)r+=t.flags.range;if(wx()==='fog')r*=.75;r*=Math.pow(1.25,gN(t,'googly'))*Math.pow(1.4,gN(t,'disco'));return r}
 function coffeeBoost(t){let b=0;for(const o of G.towers){if(o===t)continue;const m=o.mods.find(m=>m.k==='coffee');if(!m)continue;if(Math.hypot(o.x-t.x,o.y-t.y)<=tRange(o,m)+.01)b+=.3*m.p*(1+.15*(o.lvl-1))*(1+.3*(o.rank||0))*(has('mug')?2:1)}return b}
-function tRate(t,m){let r=(G.fever>0?1.6:1)*TW[m.k].rate*(1+.1*(t.lvl-1))*(1+coffeeBoost(t))*(1+.1*(t.rank||0));if(has('espresso'))r*=1.2;if(t.flags.selfRate)r*=1+t.flags.selfRate;r*=Math.pow(1.35,gN(t,'battery'))*Math.pow(1.4,gN(t,'disco'))*Math.pow(2,gN(t,'cereal'))*Math.pow(2,gN(t,'clock'));if(has('leaky'))r*=1.6;if(G.honk>0)r*=2;if(G.eight==='rate')r*=1.4;if(wx()==='pollen')r*=.8;return r}
-function tDmg(t,m){let d=TW[m.k].dmg*m.p*Math.pow(1.45,t.lvl-1)*(1+G.snow)*Math.pow(1.6,t.rank||0);if(t.flags.dmgMul)d*=1+t.flags.dmgMul;
+function tRate(t,m){let r=(G.fever>0?1.6:1)*(has('rocketfuel')?1.25:1)*TW[m.k].rate*(1+.1*(t.lvl-1))*(1+coffeeBoost(t))*(1+.1*(t.rank||0));if(has('espresso'))r*=1.2;if(t.flags.selfRate)r*=1+t.flags.selfRate;r*=Math.pow(1.35,gN(t,'battery'))*Math.pow(1.4,gN(t,'disco'))*Math.pow(2,gN(t,'cereal'))*Math.pow(2,gN(t,'clock'));if(has('leaky'))r*=1.6;if(G.honk>0)r*=2;if(G.eight==='rate')r*=1.4;if(wx()==='pollen')r*=.8;return r}
+function tDmg(t,m){let d=(has('anvil')?1.35:1)*(has('hotsauce')?1.6:1)*TW[m.k].dmg*m.p*Math.pow(1.45,t.lvl-1)*(1+G.snow)*Math.pow(1.6,t.rank||0);if(t.flags.dmgMul)d*=1+t.flags.dmgMul;
  const ty=TW[m.k].type;if(ty==='sharp'&&has('pencil'))d*=1.6;if(ty==='heat'&&has('sauce'))d*=1.6;if(ty==='wet'&&has('magnet'))d*=1.6;if((ty==='blunt'||ty==='wind')&&has('brick'))d*=1.6;
  if(t.gear){d*=Math.pow(1.3,gN(t,'tape'))*Math.pow(1.8,gN(t,'gum'))*Math.pow(1.4,gN(t,'disco'))*Math.pow(.6,gN(t,'cereal'))*Math.pow(1.6,gN(t,'crown'))*Math.pow(1.15,gN(t,'fmag'));for(const g of t.gear)if(g.k==='sandwich')d*=1+.08*g.n;if(has('sock')&&t.gear.length<slots())d*=1.3}
  {const w=wx();if(ty==='heat'&&w==='rain')d*=.6;if(ty==='heat'&&w==='heat')d*=1.4;if(m.k==='fan'&&w==='wind')d*=1.5}
@@ -667,11 +696,11 @@ function gearProcs(b,d,type,t){
  }
 }
 function kill(b,t){
- G.kills++;const B=BUG[b.k];let g=B.gold+(has('jam')?1:0)+(t&&t.flags.cash?1:0)+(t?2*gN(t,'cap')+3*gN(t,'crown')+gN(t,'fmag'):0);if(b.el)g*=3;if(has('clown'))g*=2;if(G.eight==='gold')g*=2;if(wx()==='fog')g=Math.round(g*1.5);if(wx()==='pollen')g+=1;G.coins+=g;
+ G.kills++;const B=BUG[b.k];let g=B.gold+(has('jam')?1:0)+(has('goldtooth')?3:0)+(t&&t.flags.cash?1:0)+(t?2*gN(t,'cap')+3*gN(t,'crown')+gN(t,'fmag'):0);if(b.el)g*=3;if(has('clown'))g*=2;if(G.eight==='gold')g*=2;if(wx()==='fog')g=Math.round(g*1.5);if(wx()==='pollen')g+=1;G.coins+=g;
  if(has('compost'))G.compost+=.0015;
  if(has('pinata')&&++G.pinN%50===0){const pc=40+G.wave*3;G.coins+=pc;dropGear(b.x,b.y,null,1);burstAt(b.x,b.y,30,['#ff4a5a','#ffd23a','#2f9df1','#9ae06a']);G.words.push({x:b.x,y:b.y-.5,t:1.1,max:1.1,txt:'🪅 PIÑATA! +'+pc,col:'#ff9ec0',sz:30,rot:rnd(-.1,.1)})}
  if(b.rare)rareLoot(b);
- {let ch=B.boss?1:b.el?.5:.035;if(has('lint'))ch*=2;if(Math.random()<ch)dropGear(b.x,b.y,B.boss?'disco':null);if(B.boss)dropGear(b.x+.4,b.y+.2,null,1)}
+ {let ch=B.boss?1:b.el?.5:.035;if(has('lint'))ch*=2;if(has('magnet'))ch*=1.6;if(Math.random()<ch)dropGear(b.x,b.y,B.boss?'disco':null);if(B.boss)dropGear(b.x+.4,b.y+.2,null,1)}
  if(has('whoopee')&&++G.tootN%25===0){for(const o of G.bugs)if(!o.dead)o.stun=Math.max(o.stun,BUG[o.k].boss?.3:1);G.words.push({x:COLS/2,y:ROWS/2,t:1.1,max:1.1,txt:'TOOOOT!',col:'#9ae06a',sz:56,rot:rnd(-.1,.1)});G.shake=.3}
  if(has('glitter')){const gx=b.x,gy=b.y,gd=b.maxHp*.25;G.fx.push({x:gx,y:gy,t:.35,max:.35,ring:.9,col:'#ff9ef0'});for(let i=0;i<6;i++){const a=rnd(0,TAU),v=rnd(1,2.5);G.fx.push({x:gx,y:gy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:.5,max:.5,col:pick(['#ff9ef0','#c8f0ff','#fff3a0']),sz:rnd(4,7),star:1,rot:rnd(0,6)})}for(const o of G.bugs)if(!o.dead&&o!==b&&Math.hypot(o.x-gx,o.y-gy)<.9+o.r)hurt(o,gd,'blunt',null,{quiet:1})}
  if(t)t.kills++;
@@ -679,7 +708,7 @@ function kill(b,t){
  G.splats.push({x:b.x,y:b.y,r:b.r*TS*(B.boss?2.2:1.6),col:b.k==='cater'?'#9ad850':b.k==='snail'?'#c8e070':b.k==='lady'?'#ff6a5a':b.k==='wasp'?'#ffd23a':'#6a8a3a',t:8,v:Array.from({length:10},()=>rnd(.7,1.2))});if(G.splats.length>70)G.splats.shift();
  for(let i=0;i<(B.boss?14:4);i++){const a=rnd(0,TAU),v=rnd(1,3);G.fx.push({x:b.x,y:b.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:.5,max:.5,col:pick(['#ffd23a','#fff','#ff9a2a']),sz:rnd(5,9),star:1,rot:rnd(0,6)})}
  if(G.fx.filter(f=>f.coin).length<25){const x0=b.x*TS,y0=b.y*TS;G.fx.push({x:b.x,y:b.y,t:.7,max:.7,coin:1,coinPath:u=>{const e=u*u;return {x:x0+(150-x0)*e,y:y0+(-20-y0)*e-Math.sin(u*Math.PI)*50}}})}
- G.combo.n++;G.combo.t=1.2+(G.fever>0?.5:0);{const SN={15:'RAMPAGE!',30:'BUG-POCALYPSE!',50:'UNSTOPPABLE!',80:'PICNIC PANDEMONIUM!',120:'GODLIKE GADGETS!'}[G.combo.n];if(SN){G.banner={text:SN,sub:G.combo.n+' bug combo!',t:1.4,max:1.4};G.punch=1.4;G.shake=Math.max(G.shake||0,.35);burstAt(COLS/2,ROWS/2,40,['#ff6aff','#ffd23a','#7ad0ff','#9ae06a'])}if(G.combo.n===25&&!(G.fever>0)){G.fever=7;G.banner={text:'🔥 FEVER MODE! 🔥',sub:'Towers attack 60% faster while the combo lasts',t:1.8,max:1.8};G.flash=.4;G.punch=1.5;confetti()}}if(G.combo.n>=10&&G.combo.n%10===0){G.coins+=G.combo.n/2;toast('Combo bonus +'+G.combo.n/2+' coins','#b07a1a')}
+ G.combo.n++;G.combo.t=1.2+(G.fever>0?.5:0);{const SN={15:'RAMPAGE!',30:'BUG-POCALYPSE!',50:'UNSTOPPABLE!',80:'PICNIC PANDEMONIUM!',120:'GODLIKE GADGETS!'}[G.combo.n];if(SN){G.banner={text:SN,sub:G.combo.n+' bug combo!',t:1.4,max:1.4};G.punch=1.4;G.shake=Math.max(G.shake||0,.35);burstAt(COLS/2,ROWS/2,40,['#ff6aff','#ffd23a','#7ad0ff','#9ae06a'])}if(G.combo.n===(has('partymode')?12:25)&&!(G.fever>0)){G.fever=7;G.banner={text:'🔥 FEVER MODE! 🔥',sub:'Towers attack 60% faster while the combo lasts',t:1.8,max:1.8};G.flash=.4;G.punch=1.5;confetti()}}if(G.combo.n>=10&&G.combo.n%10===0){G.coins+=G.combo.n/2;toast('Combo bonus +'+G.combo.n/2+' coins','#b07a1a')}
  if(B.boss||Math.random()<.07||(G.combo.n>=5&&G.combo.n%8===0))G.words.push({x:b.x,y:b.y-.4,t:.9,max:.9,txt:B.boss?'KER-SPLAT!':pick(['SPLAT!','SQUISH!','BONK!','SQUASH!','CRUNCH!']),col:pick(['#ffd23a','#ff6a8a','#7ad0ff','#9ae06a']),sz:B.boss?48:28,rot:rnd(-.25,.25)});
  if(B.boss){G.flash=.7;G.shake=.8;G.slowmo=1.1;G.punch=2;G.fx.push({x:b.x,y:b.y,t:1,max:1,ring:8,col:'#ffd23a'});G.fx.push({x:b.x,y:b.y,t:.8,max:.8,ring:5,col:'#fff'})}else if(b.el||b.rare){G.punch=Math.max(G.punch||0,.7);G.fx.push({x:b.x,y:b.y,t:.5,max:.5,ring:2.2,col:b.rare?'#ff9ef0':'#ffd23a'})}
  if(B.split)for(let i=0;i<4;i++){spawn('ant',Math.max(0,b.d-i*.25),false,b.p);const n=G.bugs[G.bugs.length-1];n.hp=n.maxHp=BUG.ant.hp*hpMul(G.wave)*1.5}
@@ -1057,13 +1086,13 @@ document.addEventListener('mouseout',e=>{if(!e.relatedTarget||!(e.relatedTarget.
 document.addEventListener('mousedown',hideTip);
 let hudSig='';
 function renderHud(){const el=document.getElementById('hud');if(!el||!G.combo)return;const S=stageInfo(G.stage||0),k=G.waveOn?G.wx:G.nextWx,hp=clamp(G.crumbs/(G.maxCrumbs||30),0,1);
- const sig=[G.crumbs,Math.round(G.shownCoins??G.coins),G.wave,G.stage,k,G.waveOn,G.resist.join(),G.fever>0?1:0,paths.length].join('|');if(sig===hudSig)return;const old=hudSig.split('|');hudSig=sig;
+ const sig=[G.crumbs,Math.round(G.shownCoins??G.coins),G.wave,G.stage,k,G.waveOn,G.resist.join(),G.fever>0?1:0,G.heat||0,paths.length].join('|');if(sig===hudSig)return;const old=hudSig.split('|');hudSig=sig;
  el.innerHTML=`<div class="hp crumbs${old[0]&&+old[0]>G.crumbs?' hit':''}"><i>🍪</i><span><b>${G.crumbs}</b><em><u style="width:${hp*100}%;background:${hp>.5?'#7ad040':hp>.25?'#ffd23a':'#ff4a5a'}"></u></em></span></div>
  <div class="hp coins${old[1]&&+old[1]<Math.round(G.shownCoins??G.coins)?' up':''}"><i>🪙</i><b>${fmt(G.shownCoins??G.coins)}</b></div>
  <div class="hp wave"><i>🌊</i><b>Wave ${G.wave}</b></div>
  <div class="hp stg"><i>${S.e}</i><b>${esc(S.n)}</b><small>· ${paths.length} hole${paths.length>1?'s':''}</small></div>
  <div class="hp wx"><i>${WX[k].e}</i><b>${G.waveOn?'':'Next: '}${esc(WX[k].n)}</b></div>
- ${G.resist.length?`<div class="hp res"><i>🛡️</i><b>Resist: ${esc(G.resist.join(', '))}</b></div>`:''}${G.fever>0?'<div class="hp fev"><i>🔥</i><b>FEVER!</b></div>':''}`}
+ ${G.resist.length?`<div class="hp res"><i>🛡️</i><b>Resist: ${esc(G.resist.join(', '))}</b></div>`:''}${G.heat?`<div class="hp heatp"><i>🔥</i><b>Heat ${G.heat}</b></div>`:''}${G.fever>0?'<div class="hp fev"><i>🔥</i><b>FEVER!</b></div>':''}`}
 setInterval(renderHud,80);
 function renderShop(){
  shopEl.innerHTML='';
@@ -1154,7 +1183,7 @@ function clickCell(x,y,fx,fy){
  if(G.fuseFrom){if(t&&t!==G.fuseFrom)fuse(G.fuseFrom,t);else G.fuseFrom=null;return}
  if(G.placeBox){const bt=G.placeBox;if(canPlace(x,y)){bt.gx=x;bt.gy=y;bt.x=x+.5;bt.y=y+.5;bt.born=G.time;G.box=G.box.filter(z=>z!==bt);G.towers.push(bt);burstAt(bt.x,bt.y,14,['#fff','#ffd23a',RANKS[bt.rank||0].c]);G.fx.push({x:bt.x,y:bt.y,t:.4,max:.4,ring:.8,col:'#fff'});G.placeBox=G.box[0]||null;renderShop();renderSel()}else if(!t){toast('Can\'t place there','#e0483e')}return}
  if(G.moveT){const mt=G.moveT;if(canPlace(x,y)){mt.gx=x;mt.gy=y;mt.x=x+.5;mt.y=y+.5;mt.born=G.time;G.moveT=null;burstAt(mt.x,mt.y,12,['#fff','#7ad0ff']);G.fx.push({x:mt.x,y:mt.y,t:.4,max:.4,ring:.8,col:'#7ad0ff'});G.sel=mt;renderSel()}else{G.moveT=null;toast('Move cancelled','#7a6a58')}return}
- if(G.place){if(canPlace(x,y)){const c=cost(G.place);if(G.coins<c){toast('Not enough coins','#e0483e');return}G.coins-=c;const nt=newTower(G.place,x,y);nt.spent=c;if(G.rareFirst){G.rareFirst=0;nt.rank=1;nt.innate=[{k:pick(['tape','battery','googly','pepper','ice']),n:0}]}if(G.freeLv>0){G.freeLv--;nt.lvl++}{const ai=G.bag.findIndex(g=>g.auto);if(ai>=0){const g=G.bag.splice(ai,1)[0];delete g.auto;nt.gear.push(g);renderBag()}}if(has('candle')){const gk=rollGear(1);nt.gear.push({k:gk,n:0});G.words.push({x:nt.x,y:nt.y-.6,t:.9,max:.9,txt:'🕯️ +'+ATT[gk].n,col:'#ffd23a',sz:18,rot:0})}G.towers.push(nt);burstAt(nt.x,nt.y,10,['#fff','#ffd23a']);G.fx.push({x:nt.x,y:nt.y,t:.4,max:.4,ring:.8,col:'#fff'});if(!keys.shift){G.place=null;renderShop()}updBtns();renderSel()}return}
+ if(G.place){if(canPlace(x,y)){const c=cost(G.place);if(G.coins<c){toast('Not enough coins','#e0483e');return}G.coins-=c;const nt=newTower(G.place,x,y);nt.spent=c;if(G.rareFirst){G.rareFirst=0;nt.rank=1;nt.innate=[{k:pick(['tape','battery','googly','pepper','ice']),n:0}]}if(G.freeLv>0){G.freeLv--;nt.lvl++}if(has('gspatula'))nt.lvl++;{const ai=G.bag.findIndex(g=>g.auto);if(ai>=0){const g=G.bag.splice(ai,1)[0];delete g.auto;nt.gear.push(g);renderBag()}}if(has('candle')){const gk=rollGear(1);nt.gear.push({k:gk,n:0});G.words.push({x:nt.x,y:nt.y-.6,t:.9,max:.9,txt:'🕯️ +'+ATT[gk].n,col:'#ffd23a',sz:18,rot:0})}G.towers.push(nt);burstAt(nt.x,nt.y,10,['#fff','#ffd23a']);G.fx.push({x:nt.x,y:nt.y,t:.4,max:.4,ring:.8,col:'#fff'});if(!keys.shift){G.place=null;renderShop()}updBtns();renderSel()}return}
  G.sel=t||null;renderSel();
 }
 /* ---------- cards + junk drawer ---------- */
@@ -1165,15 +1194,26 @@ function closeOv(){ov.hidden=true;G.state='play';updBtns();renderShop();renderRe
 function showUnlock(k){G.banner={text:'🔓 NEW TOWER!',sub:TW[k].n+' is now in your Towers panel',t:2.6,max:2.6};G.flash=.25;confetti();
  const b=[...shopEl.querySelectorAll('.tb')].find(x=>x.dataset.k===k);if(b){b.scrollIntoView({block:'nearest',behavior:'smooth'});popFx(b,['🔓','⭐','✨','🎉'],22)}
  const tip=document.createElement('div');tip.className='unlk';tip.innerHTML=`<div class="ui">${''}</div><div><b>🔓 New tower unlocked!</b><br><span style="font-size:18px;font-weight:700">${esc(TW[k].n)}</span><br><small>${esc(TW[k].d)}</small></div>`;tip.querySelector('.ui').append(icon(k));document.body.append(tip);setTimeout(()=>tip.classList.add('out'),4200);setTimeout(()=>tip.remove(),4800)}
+function makeCard(){const tier=rollTier(),ti=TIERS.indexOf(tier),r0=Math.random();
+ if(r0<.12){const cs=relPool().filter(r=>r.cursed&&!has(r.id));if(cs.length){const r=pick(cs),bonus=80+G.wave*8;return {tier:'cursed',t:'Cursed bargain',e:r.e,n:r.n,d:r.d+' Comes with +'+bonus+' coins.',fn:()=>{addRelic(r);G.coins+=bonus}}}}
+ if(r0<.68){for(let k=ti;k>=0;k--){const av=relPool().filter(r=>r.tier===TIERS[k]&&!has(r.id));if(av.length){const r=pick(av);return {tier:TIERS[k],t:TIERS[k]+' treasure',e:r.e,n:r.n,d:r.d,fn:()=>addRelic(r)}}}}
+ if(r0<.8){const gt=['common','rare','boss','mythic'][ti];const pool=Object.keys(ATT).filter(k=>ATT[k].r===gt&&(!ATT[k].pack||metaLv(ATT[k].pack)));const k=pick(pool.length?pool:Object.keys(ATT).filter(k=>ATT[k].r==='rare'));return {tier,t:tier+' gear',e:ATT[k].e,n:ATT[k].n,d:ATT[k].d+' Goes to your inventory.',fn:()=>giveGear(k)}}
+ if(r0<.88&&G.towers.length&&ti>=2){return {tier,t:'Wild card',e:'🃏',n:ti>=3?'Royal Flush':'Lucky Draw',d:ti>=3?'Your strongest tower jumps up one rarity (no merge needed) and gets a perk!':'A random tower gets +3 levels.',fn:()=>{if(ti>=3){const t=[...G.towers].sort((a,b)=>b.dealt-a.dealt)[0];if((t.rank||0)<RANKS.length-1){t.rank=(t.rank||0)+1;const pk=pick(['tape','battery','googly','clover','duck','hat','ball']);t.innate=[...(t.innate||[]),{k:pk,n:0}];t._tint=0;G.banner={text:'🃏 '+RANKS[t.rank].n.toUpperCase()+'!',sub:tName(t)+' ranked up and got '+ATT[pk].n,t:2,max:2}}else{t.lvl+=4}}else{const t=pick(G.towers);t.lvl+=3;t.born=G.time}}}}
+ if(r0<.94){const c=Math.round((60+G.wave*10)*[1,1.8,3,5][ti]);return {tier,t:'Cash',e:'💰',n:['Couch Cushion Money','Piggy Bank Raid','Birthday Card Cash','Lottery Winnings'][ti],d:'+'+c+' coins right now.',fn:()=>G.coins+=c}}
+ const cr=[5,8,12,20][ti];return {tier,t:'Snacks',e:'🧁',n:['Snack Pack','Fruit Basket','Party Platter','Thanksgiving Feast'][ti],d:'+'+cr+' crumbs (and a bigger basket).',fn:()=>{G.crumbs+=cr;G.maxCrumbs=Math.max(G.maxCrumbs||0,G.crumbs)}}}
 function draftCards(){
- const opts=[];const locked=ORDER.filter(k=>!G.unlocked.includes(k));let un='';
- if(locked.length){const k=pick(locked);G.unlocked.push(k);un=k;(G.newT=G.newT||[]).push(k);G.pendingUnlock=k}
- const avail=relPool().filter(r=>!has(r.id)).sort(()=>Math.random()-.5);
- while(opts.length<3&&avail.length){const r=avail.pop();opts.push({t:r.cursed?'Cursed treasure':'Treasure',e:r.e,n:r.n,d:r.d,cursed:r.cursed,fn:()=>addRelic(r)})}
- if(opts.length<3)opts.push({t:'Cash',e:'💰',n:'Couch Cushion Money',d:'+'+(40+G.wave*8)+' coins right now.',fn:()=>G.coins+=40+G.wave*8});
- opts.push({t:'Gear crate',e:'📦',n:'Mystery Gear Crate',d:'Skip the treasure and get 2 random gear items for your inventory.',fn:()=>{for(let i=0;i<2;i++)giveGear(rollGear(1))}});
- overlay(`<div class="card"><h2>Treasure time!</h2><p class="sub">Wave ${G.wave} done.${un?' New tower unlocked: <b>'+esc(TW[un].n)+'</b>.':''} Pick one.</p><div class="picks">${opts.map((o,i)=>`<button class="pk${o.cursed?' cursed':o.t==='Treasure'?' r-treasure':o.t==='Gear crate'?' r-rare':' r-cash'}" data-i="${i}"><em>${o.e}</em><i>${esc(o.t)}</i><b>${esc(o.n)}</b>${esc(o.d)}</button>`).join('')}</div></div>`);
- ov.querySelectorAll('.pk').forEach(b=>b.onclick=()=>{popFx(b,[opts[+b.dataset.i].e,'✨','⭐'],18);opts[+b.dataset.i].fn();closeOv();confetti();if(G.pendingUnlock){const k=G.pendingUnlock;G.pendingUnlock=null;setTimeout(()=>showUnlock(k),350)}if(G.auto)setTimeout(startWave,600)});
+ const locked=ORDER.filter(k=>!G.unlocked.includes(k));let un='';
+ if(locked.length&&!G._rerolling){const k=pick(locked);G.unlocked.push(k);un=k;(G.newT=G.newT||[]).push(k);G.pendingUnlock=k}
+ G._rerolling=0;const N=3+((G.heat||0)>=2?1:0)+(has('eight')&&Math.random()<.3?1:0);const opts=[];const seen=new Set();
+ for(let tries=0;opts.length<N&&tries<40;tries++){const o=makeCard();if(seen.has(o.n))continue;seen.add(o.n);opts.push(o)}
+ const rc=25+25*(G.rerollD||0);
+ overlay(`<div class="card"><h2>🏆 Treasure time!</h2><p class="sub">Wave ${G.wave} done.${un?' New tower unlocked: <b>'+esc(TW[un].n)+'</b>.':''} Pick one.${G.heat?' 🔥 Heat '+G.heat+': rarer cards!':''}</p><div class="picks tpicks">${opts.map((o,i)=>`<button class="pk tc t-${o.tier}" data-i="${i}" style="--d:${i*.28}s;--tc:${TCOL[o.tier]}"><span class="back">?</span><em>${o.e}</em><i>${esc(o.t)}</i><b>${esc(o.n)}</b>${esc(o.d)}</button>`).join('')}</div>
+ <div class="row" style="justify-content:center"><button id="rr" ${G.coins<rc?'disabled':''}>🎲 Reroll (🪙 ${rc})</button><button id="sk">Skip (+${30+G.wave*3} coins)</button></div></div>`);
+ const cards=[...ov.querySelectorAll('.tc')];cards.forEach((b,i)=>{setTimeout(()=>{b.classList.add('flip');const o=opts[i];if(o.tier==='legendary'){G.flash=.35;confetti();popFx(b,['🌟','✨','💎','👑'],26)}else if(o.tier==='epic')popFx(b,['✨','💜'],14)},350+i*280)});
+ const done=()=>{closeOv();confetti();if(G.pendingUnlock){const k=G.pendingUnlock;G.pendingUnlock=null;setTimeout(()=>showUnlock(k),350)}if(G.auto)setTimeout(startWave,600)};
+ cards.forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.i];popFx(b,[o.e,'✨','⭐'],18);o.fn();renderRelics();renderBag();G.rerollD=0;done()});
+ ov.querySelector('#rr').onclick=()=>{if(G.coins<rc)return;G.coins-=rc;G.rerollD=(G.rerollD||0)+1;G._rerolling=1;draftCards()};
+ ov.querySelector('#sk').onclick=()=>{G.coins+=30+G.wave*3;G.rerollD=0;done()};
 }
 function lockedT(){return ORDER.filter(k=>!G.unlocked.includes(k))}
 function unlockT(k){if(!k||G.unlocked.includes(k))return;G.unlocked.push(k);(G.newT=G.newT||[]).push(k);renderShop();setTimeout(()=>showUnlock(k),350)}
@@ -1222,7 +1262,7 @@ function eventCard(){const E=pick(EVENTS);
 function perkPick(t){const r=t.rank||0,pool=Object.keys(ATT).filter(k=>(ATT[k].r==='common'||ATT[k].r==='rare'||(t.lvl>=6&&ATT[k].r==='mythic'))&&k!=='sandwich'&&k!=='cap'&&(!ATT[k].pack||metaLv(ATT[k].pack))).sort(()=>Math.random()-.5).slice(0,3);
  const was=G.state;overlay(`<div class="card"><h2>⭐ ${esc(tName(t))} reached level ${t.lvl}!</h2><p class="sub">Pick a permanent perk. It works like gear but takes no slot.</p><div class="picks">${pool.map((k,i)=>`<button class="pk ${ATT[k].r==='mythic'?'r-treasure':'r-rare'}" data-i="${i}"><em>${ATT[k].e}</em><i>${ATT[k].r==='mythic'?'Mythic perk':'Perk'}</i><b>${esc(ATT[k].n)}</b>${esc(ATT[k].d)}</button>`).join('')}</div></div>`);
  ov.querySelectorAll('.pk').forEach(b=>b.onclick=()=>{const k=pool[+b.dataset.i];t.innate=[...(t.innate||[]),{k,n:0}];popFx(b,[ATT[k].e,'⭐','✨'],18);closeOv();G.words.push({x:t.x,y:t.y-.7,t:1.2,max:1.2,txt:ATT[k].e+' '+ATT[k].n.toUpperCase()+'!',col:'#c08aff',sz:24,rot:rnd(-.1,.1)});burstAt(t.x,t.y,26,['#c08aff','#fff','#ffd23a']);G.sel=t;renderSel()})}
-function addRelic(r){G.relics.push(r);if(r.id==='blanket')G.crumbs+=15}
+function addRelic(r){G.relics.push(r);if(r.id==='cake'){G.crumbs+=12;G.maxCrumbs=Math.max(G.maxCrumbs||0,G.crumbs)}if(r.id==='gspatula')for(const t of G.towers){t.lvl++;t.born=G.time}if(r.id==='blanket')G.crumbs+=15}
 function junkCost(){return Math.round(25*Math.pow(1.25,G.junkN))}
 const REEL=['Lint','Coin','Coin','Star','Gift','Lint','Coin','Star'];
 function junk(){
@@ -1361,7 +1401,7 @@ function helpOv(){G.state='modal';showOv();
  <li>🌦️ Weather changes every wave, rare bugs drop special loot, and every 10 waves a new bug hole opens. Every 30 waves it's Moving Day: a fresh map in a new zone, and you pick 3 towers to bring.</li>
  <li>⌨️ Keys: 1–8 pick a tower, Space starts a wave, I opens the inventory, Esc cancels.</li></ul></div>`;
  ov.querySelector('#hx').onclick=closeOv}
-const SNAPK=['wave','coins','crumbs','towers','unlocked','stage','relics','box','bag','stock','rerollN','nextWx','honk','tootN','compost','pinN','resist','dealt','snow','junkN','kills','best','total','rareKills','newGear','evBudget','evHp','freeLv','rareFirst','maxCrumbs'];
+const SNAPK=['wave','coins','crumbs','towers','unlocked','stage','relics','box','bag','stock','rerollN','nextWx','honk','tootN','compost','pinN','resist','dealt','snow','junkN','kills','best','total','rareKills','newGear','evBudget','evHp','heat','freeLv','rareFirst','maxCrumbs'];
 function takeSnap(){const o={};for(const k of SNAPK)o[k]=G[k];return JSON.stringify(o,(k,v)=>k==='tgt'||k==='beam'||k==='swat'||k==='_tint'||k==='_brew'?undefined:v)}
 function restoreSnap(){if(!G.snap)return false;const o=JSON.parse(G.snap);for(const k of SNAPK)if(k in o)G[k]=o[k];
  for(const t of G.towers)for(const m of t.mods){m.tgt=null;m.cd=0;m.ramp=0}
