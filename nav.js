@@ -9,7 +9,8 @@
     { href: "/recipe-box/", label: "The Kitchen" },
     { href: "/personal-finance/", label: "The Vault" },
     { href: "/worksheets/today.html", match: "/worksheets/", label: "The Study" },
-    { href: "/library/", label: "The Library" }
+    { href: "/library/", label: "The Library" },
+    { href: "/games/", label: "The Arcade" }
   ];
 
   var css =
