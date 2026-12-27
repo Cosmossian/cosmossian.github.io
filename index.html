@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>That One Drawer</title>
-<meta name="description" content="Everything that didn't fit anywhere else: recipes, money, school worksheets, books and whatever comes next.">
+<meta name="description" content="Everything that didn't fit anywhere else: recipes, money, school worksheets, books, comics and whatever comes next.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='14' width='56' height='40' rx='8' fill='%23F5B400' stroke='%2317201A' stroke-width='4'/%3E%3Crect x='22' y='30' width='20' height='7' rx='3.5' fill='%2317201A'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@
 :root{
   --bg:#EDEFE8; --surface:#FFFFFF; --ink:#17201A; --muted:#5B665D; --line:#17201A; --shadow:#17201A;
   --wood:#C98B4F; --wood-dark:#8A5A2E; --tape:#F3E7B3;
-  --kitchen:#F5B400; --vault:#2E9E5B; --study:#3C7DD9; --arcade:#7A4BC2; --library:#FF6FA8; --odds:#FF7A3D;
+  --kitchen:#F5B400; --vault:#2E9E5B; --study:#3C7DD9; --arcade:#7A4BC2; --library:#FF6FA8; --longbox:#E5484D; --odds:#FF7A3D;
   --display:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;
   --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:light;
@@ -48,6 +48,7 @@ h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:-0.02em;text-wrap:ba
 .item{position:relative;display:flex;flex-direction:column;gap:8px;min-height:190px;padding:30px 20px 20px;background:var(--surface);border:3px solid var(--line);border-radius:18px;box-shadow:5px 5px 0 var(--shadow);text-decoration:none;transition:transform .15s,box-shadow .15s}
 .item:nth-child(1){transform:rotate(-1.5deg)} .item:nth-child(2){transform:rotate(1.2deg)} .item:nth-child(3){transform:rotate(-.6deg)}
 .item:nth-child(4){transform:rotate(1.6deg)} .item:nth-child(5){transform:rotate(-1.1deg)} .item:nth-child(6){transform:rotate(.8deg)}
+.item:nth-child(7){transform:rotate(-1deg)}
 a.item:hover{transform:rotate(0) translate(-2px,-4px);box-shadow:8px 9px 0 var(--shadow)}
 .tape{position:absolute;top:-14px;left:50%;transform:translateX(-50%) rotate(-2deg);background:var(--tape);color:#3B3320;font-family:var(--display);font-weight:800;font-size:15px;padding:4px 16px;border:1.5px solid rgba(0,0,0,.25);box-shadow:0 2px 0 rgba(0,0,0,.15);white-space:nowrap}
 .icon{width:54px;height:54px;border:3px solid #17201A;border-radius:14px;display:grid;place-items:center;flex:none}
@@ -124,6 +125,14 @@ footer{margin-top:34px;text-align:center;color:var(--muted);font-size:14px}
         <h2>Games</h2>
         <p>Little games made for fun. Start with Crumb Patrol: gadgets vs. bugs at the picnic.</p>
         <span class="status live">Play →</span>
+      </a>
+
+      <a class="item" href="/comics/">
+        <span class="tape">The Longbox</span>
+        <span class="icon" style="background:var(--longbox)"><svg viewBox="0 0 32 32" fill="none" stroke="#17201A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="20" height="24" rx="2"/><path d="M17 8l-6 9h5l-1 7 6-9h-5z"/></svg></span>
+        <h2>Pull List</h2>
+        <p>New Marvel and DC comics, the full Absolute run, and what to grab next.</p>
+        <span class="status live">Open →</span>
       </a>
 
       <div class="item more">

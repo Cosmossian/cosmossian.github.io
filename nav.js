@@ -10,7 +10,8 @@
     { href: "/personal-finance/", label: "The Vault" },
     { href: "/worksheets/today.html", match: "/worksheets/", label: "The Study" },
     { href: "/library/", label: "The Library" },
-    { href: "/games/", label: "The Arcade" }
+    { href: "/games/", label: "The Arcade" },
+    { href: "/comics/", label: "The Longbox" }
   ];
 
   var css =
